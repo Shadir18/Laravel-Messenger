@@ -1,0 +1,1 @@
+import{t as e}from"./AuthenticatedLayout-DenecL7N.js";import{r as t,t as n}from"./app-LcArFZTI.js";var r=n();function i({auth:e,mustVerifyEmail:n,status:i}){return(0,r.jsxs)(r.Fragment,{children:[(0,r.jsx)(t,{title:`Profile`}),(0,r.jsx)(`div`,{className:`py-12`})]})}i.layout=t=>(0,r.jsx)(e,{user:t.props.auth.user,children:t});export{i as default};
