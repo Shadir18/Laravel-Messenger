@@ -5,11 +5,13 @@ import ResponsiveNavLink from '@/Components/ResponsiveNavLink';
 import { Link, usePage } from '@inertiajs/react';
 import { echo } from '@laravel/echo-react';
 import { useEffect, useState } from 'react';
+import { useEventBus } from '@/EventBus';
 
 export default function AuthenticatedLayout({ header, children }) {
     const page = usePage();
     const user = page.props.auth.user;
     const conversations = page.props.conversations;
+    const {emit} = useEventBus();
 
     const [showingNavigationDropdown, setShowingNavigationDropdown] =
         useState(false);
@@ -38,15 +40,15 @@ export default function AuthenticatedLayout({ header, children }) {
                     if (message.sender_id === user.id) {
                         return;
                     }
-                    // emit ("newMessageNotification", {
-                    //     user: message.sender,
-                    //     group_id: message.group_id,
-                    //     message:
-                    //         message.message ||
-                    //         `Shared ${
-                    //             message.attachments.length + " attachments"
-                    //         }`,
-                    // });
+                    emit ("newMessageNotification", {
+                        user: message.sender,
+                        group_id: message.group_id,
+                        message:
+                            message.message ||
+                            `Shared ${
+                                message.attachments.length + " attachments"
+                            }`,
+                    });
                 });
         });
         return () => {
