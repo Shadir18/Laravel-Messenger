@@ -19,7 +19,7 @@ function Home({ selectedConversation = null, messages = null }) {
         if(
             selectedConversation &&
             selectedConversation.is_group &&
-            selectedConversation.id === message.group_id
+            String(selectedConversation.id) === String(message.group_id)
         ) {
             setLocalMessages((prevMessages) => [...prevMessages, message]);
         }
@@ -80,7 +80,10 @@ function Home({ selectedConversation = null, messages = null }) {
 
     useEffect(() => {
         if (messagesCtrRef.current && scrollFromBottom !== null) {
-            messagesCtrRef.current.scrollTop = messagesCtrRef.current.scrollHeight - messagesCtrRef.current.scrollTop - scrollFromBottom;
+            messagesCtrRef.current.scrollTop =
+                messagesCtrRef.current.scrollHeight -
+                messagesCtrRef.current.clientHeight -
+                scrollFromBottom;
         }
 
         if(noMoreMessages) {
