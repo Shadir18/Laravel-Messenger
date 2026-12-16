@@ -15,6 +15,9 @@ const MessageInput = ({ conversation = null }) => {
     const [messageSending, setMessageSending] = useState(false);
 
     const onSendClick = () => {
+        if (messageSending) {
+            return;  
+        }
         if(newMessage.trim() === "") {
             setInputErrorMessage("Please provide the a message or upload attachments.");
 
@@ -77,7 +80,7 @@ const MessageInput = ({ conversation = null }) => {
                         onSend={onSendClick}
                         onChange={(ev) => setNewMessage(ev.target.value)}
                     />
-                    <button onClick={onSendClick} className="btn btn-info rounded-l-none">
+                    <button onClick={onSendClick} disabled={messageSending} className="btn bg-info rounded-l-none pl-2 pr-3">
                         {messageSending && (
                             <span className="loading loading-spinner loading-xs"></span>
                         )}
