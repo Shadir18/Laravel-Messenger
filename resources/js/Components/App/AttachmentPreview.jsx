@@ -5,8 +5,8 @@ import { formatBytes, isPDF, isPreviewable, isVideo } from "@/helpers";
 const AttachmentPreview = ({ file }) => {
     return (
         <div className="w-full h-20 flex items-center gap-2 py-2 px-3 rounded-md bg-slate-800 overflow-hidden">
-            <div className="w-24 h-16 shrink-0 flex items-center justify-center">
-                {isPDF(file.file) && <img src="/img/pdf/.png" className="w-8" />}
+            <div className="shrink-0 flex items-center justify-center">
+                {isPDF(file.file) && <img src="/img/pdf.png" className="w-8" />}
                 {isVideo(file.file) && (
                     <video
                         src={file.url}

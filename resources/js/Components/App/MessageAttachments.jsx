@@ -11,12 +11,10 @@ const MessageAttachments = ({ attachments, attachmentClick }) => {
                             onClick={() => attachmentClick(attachments, ind)}
                             key={attachment.id}
                             className={
-                                `group flex flex-col items-center justify-center text-gray-500 relative cursor-pointer` +
+                                `group flex flex-col items-center justify-center text-gray-500 relative cursor-pointer w-80` +
                                 (isAudio(attachment)
-                                    ? " w-80"
-                                    : isVideo(attachment)
-                                        ? " w-60 aspect-video bg-blue-100 overflow-hidden"
-                                        : " w-20 aspect-square bg-blue-100")
+                                    ? ""
+                                    : " aspect-video bg-blue-100 overflow-hidden")
                             }    
                         >
                             {!isAudio(attachment) && (
@@ -33,14 +31,14 @@ const MessageAttachments = ({ attachments, attachmentClick }) => {
                             {isImage(attachment) && (
                                 <img 
                                     src={attachment.url}
-                                    className="object-contain aspect-square" 
+                                    className="w-full h-full object-contain" 
                                 />
                             )}
                             {isVideo(attachment) && (
-                                <div className="relative flex justify-center items-center">
+                                <div className="relative flex justify-center items-center w-full h-full">
                                     <PlayCircleIcon className="z-20 absolute w-16 h-16 text-white opacity-70" />
                                     <div className="absolute left-0 top-0 w-full h-full bg-black/50 z-10"></div>
-                                    <video src={attachment.url}></video>
+                                    <video src={attachment.url} className="w-full h-full object-contain"></video>
                                 </div>
                             )}
                             {isAudio(attachment) && (
@@ -49,8 +47,8 @@ const MessageAttachments = ({ attachments, attachmentClick }) => {
                                 </div>
                             )}
                             {isPDF(attachment) && (
-                                <div className="relative flex justify-center items-center">
-                                    <iframe src={attachment.url} controls></iframe>
+                                <div className="relative flex justify-center items-center w-full h-full">
+                                    <iframe src={attachment.url} title="PDF attachment" className="w-full h-full"></iframe>
                                 </div>
                             )}
                             {!isPreviewable(attachment) && (
