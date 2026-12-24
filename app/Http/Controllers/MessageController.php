@@ -70,7 +70,7 @@ class MessageController extends Controller
             'receiver_id' => ['nullable', 'integer', 'exists:users,id'],
             'group_id' => ['nullable', 'integer', 'exists:groups,id'],
             'attachments' => ['nullable', 'array'],
-            'attachments.*' => ['file'],
+            'attachments.*' => ['file', 'max:51200'],
         ]);
         $data['sender_id'] = Auth::id();
         $receiverId = $data['receiver_id'] ?? null;
@@ -87,7 +87,7 @@ class MessageController extends Controller
                 $model = [
                     'message_id' => $message->id,
                     'name' => $file->getClientOriginalName(),
-                    'mime' => $file->getClientOriginalMimeType(),
+                    'mime' => $file->getClientMimeType(),
                     'size' => $file->getSize(),
                     'path' => $file->store($directory, 'public'),
                 ];
